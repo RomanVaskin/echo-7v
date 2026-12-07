@@ -106,7 +106,12 @@ export default async function TeamPage({ params }: PageProps<'/[lang]/team'>) {
                         </div>
                       )}
                       {teamPlaceholderNames[i] ? (
-                        <h3 className="border-t border-border pt-5 font-display text-3xl">{teamPlaceholderNames[i][locale]}</h3>
+                        <div className="flex flex-col gap-2 border-t border-border pt-5">
+                          <h3 className="font-display text-3xl">{teamPlaceholderNames[i][locale]}</h3>
+                          {i === 2 && locale === 'ru' && (
+                            <p className="text-sm leading-relaxed text-muted-foreground">Елена — организатор путешествий и тревел-блогер. Создатель авторских путешествий и ретрит-туров, объединяет эстетику, комфорт и уникальный опыт. В обычной жизни архитектор и дизайнер пространств</p>
+                          )}
+                        </div>
                       ) : (
                         <div className="border-t border-border" />
                       )}
