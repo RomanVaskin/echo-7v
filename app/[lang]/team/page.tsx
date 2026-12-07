@@ -108,6 +108,9 @@ export default async function TeamPage({ params }: PageProps<'/[lang]/team'>) {
                       {teamPlaceholderNames[i] ? (
                         <div className="flex flex-col gap-2 border-t border-border pt-5">
                           <h3 className="font-display text-3xl">{teamPlaceholderNames[i][locale]}</h3>
+                          {i === 0 && locale === 'ru' && (
+                            <p className="text-sm leading-relaxed text-muted-foreground">Артём — капитан и Engineering Director с более чем 15-летним опытом в яхтинге и IT. Владелец классической 12-метровой яхты 1963 года, на которой прошли обучение сотни человек. Участник любительских и профессиональных регат, основатель гоночного экипажа J/80 в Валенсии. За плечами — морские путешествия по Сейшелам, Карибам и Канарским островам. Увлечён парусным спортом, технологическими проектами и созданием сильных команд.</p>
+                          )}
                           {i === 2 && locale === 'ru' && (
                             <p className="text-sm leading-relaxed text-muted-foreground">Елена — организатор путешествий и тревел-блогер. Создатель авторских путешествий и ретрит-туров, объединяет эстетику, комфорт и уникальный опыт. В обычной жизни архитектор и дизайнер пространств</p>
                           )}
