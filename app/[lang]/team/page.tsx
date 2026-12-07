@@ -116,7 +116,6 @@ export default async function TeamPage({ params }: PageProps<'/[lang]/team'>) {
                           )}
                           {i === 2 && locale === 'ru' && (
                             <>
-                              <p className="eyebrow">Travel Designer &amp; Blogger</p>
                               <p className="text-sm leading-relaxed text-muted-foreground">Организатор авторских путешествий и ретрит-туров, тревел-блогер. Любит открывать новые места, создавать необычные маршруты и объединять людей, близких по духу. В обычной жизни — архитектор, дизайнер пространств и основатель дизайн-бюро <a href="https://eosbureau.ru/?utm_source=chatgpt.com" className="underline underline-offset-2">EOS Bureau</a>. Переносит свою любовь к эстетике, красоте и деталям в путешествия, создавая атмосферу, в которой хочется наслаждаться каждым моментом.</p>
                             </>
                           )}
