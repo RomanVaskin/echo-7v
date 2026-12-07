@@ -1,6 +1,6 @@
 export const locales = ['en', 'ru'] as const
 export type Locale = (typeof locales)[number]
-export const defaultLocale: Locale = 'en'
+export const defaultLocale: Locale = 'ru'
 
 export const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://seasmates.com'
 
@@ -9,12 +9,12 @@ export function isLocale(value: string): value is Locale {
 }
 
 /**
- * English is served without a prefix (`/journeys/caribbean`), Russian lives under `/ru`.
+ * Russian lives under `/ru`; the root redirects there. English home is `/en`, with existing English subpage URLs unchanged.
  * `path` may carry a hash, e.g. `/#schedule` -> `/ru#schedule`.
  */
 export function localePath(locale: Locale, path = '/') {
   const normalized = path.startsWith('/') ? path : `/${path}`
-  if (locale === defaultLocale) return normalized
+  if (locale === 'en') return normalized === '/' ? '/en' : normalized.startsWith('/#') ? `/en${normalized.slice(1)}` : normalized
   return normalized === '/' ? '/ru' : normalized.startsWith('/#') ? `/ru${normalized.slice(1)}` : `/ru${normalized}`
 }
 
@@ -24,7 +24,7 @@ export function alternates(locale: Locale, path = '/') {
     languages: {
       en: localePath('en', path),
       ru: localePath('ru', path),
-      'x-default': localePath('en', path),
+      'x-default': localePath('ru', path),
     },
   }
 }

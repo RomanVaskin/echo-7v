@@ -6,11 +6,10 @@ const nextConfig = {
   images: {
     unoptimized: true,
   },
-  // English is served without a prefix: internally `/`, `/journeys/*`, `/team`, `/blog/*` and `/contacts` map to the `[lang]` segment as `en`.
+  // Preserve existing English subpage URLs; the English home is explicitly `/en`.
   async rewrites() {
     return {
       beforeFiles: [
-        { source: '/', destination: '/en' },
         { source: '/journeys/:path*', destination: '/en/journeys/:path*' },
         { source: '/team', destination: '/en/team' },
         { source: '/blog/:path*', destination: '/en/blog/:path*' },
@@ -18,11 +17,11 @@ const nextConfig = {
       ],
     }
   },
-  // The prefixed English URLs are not public; keep a single canonical address per page.
+  // Open the Russian home by default, while keeping English subpages canonical.
   async redirects() {
     return [
-      { source: '/en', destination: '/', permanent: true },
-      { source: '/en/:path*', destination: '/:path*', permanent: true },
+      { source: '/', destination: '/ru', permanent: false },
+      { source: '/en/:path+', destination: '/:path*', permanent: true },
     ]
   },
   async headers() {
