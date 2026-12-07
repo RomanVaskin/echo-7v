@@ -59,14 +59,22 @@ const photos = [
 export const dayPhotos = [0,1,2,3,4,5,6,0]
 export const highlightPhotos = [3,7,2,5]
 
-export function BahamasPhoto({ index, locale }: { index: number; locale: Locale }) {
+function photoDetails(index: number) {
   const [file,author,license,alt] = photos[index]
   const encoded = encodeURIComponent(file)
   const source = 'https://commons.wikimedia.org/wiki/File:' + encoded
   const src = 'https://commons.wikimedia.org/wiki/Special:FilePath/' + encoded + '?width=960'
   const licenseUrl = license.startsWith('zero') ? 'https://creativecommons.org/publicdomain/' + license + '/' : 'https://creativecommons.org/licenses/' + license + '/'
-  return <figure className="w-full overflow-hidden">
-    <div className="aspect-[4/3] overflow-hidden bg-foreground/10"><img src={src} alt={alt} loading="lazy" decoding="async" referrerPolicy="no-referrer" className="size-full object-cover" /></div>
-    <figcaption className="mt-1 text-[10px] leading-snug text-muted-foreground"><a href={source} target="_blank" rel="noreferrer" className="underline">{alt} · {author}</a> · <a href={licenseUrl} target="_blank" rel="noreferrer" className="underline">{license.startsWith('zero') ? 'CC0' : 'CC ' + license.toUpperCase().replace('/', ' ')}</a> · {locale==='ru'?'кадрирование':'cropped'}</figcaption>
-  </figure>
+  return {src,source,author,license,licenseUrl,alt}
+}
+export function BahamasImage({index}: {index:number}) {
+  const {src,alt} = photoDetails(index)
+  return <img src={src} alt={alt} loading="lazy" decoding="async" draggable={false} referrerPolicy="no-referrer" className="absolute inset-0 size-full object-cover" />
+}
+export function BahamasCredit({index,locale}: {index:number;locale:Locale}) {
+  const {source,author,license,licenseUrl,alt}=photoDetails(index)
+  return <p className="mt-2 text-[10px] leading-snug text-muted-foreground"><a href={source} target="_blank" rel="noreferrer" className="underline">{alt} · {author}</a> · <a href={licenseUrl} target="_blank" rel="noreferrer" className="underline">{license.startsWith('zero')?'CC0':'CC '+license.toUpperCase().replace('/',' ')}</a> · {locale==='ru'?'кадрирование':'cropped'}</p>
+}
+export function BahamasPhoto({index,locale}: {index:number;locale:Locale}) {
+  return <figure className="w-full overflow-hidden"><div className="relative aspect-[4/3] overflow-hidden bg-foreground/10"><BahamasImage index={index} /></div><BahamasCredit index={index} locale={locale} /></figure>
 }
