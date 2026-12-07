@@ -13,7 +13,12 @@ import { bahamas } from '@/lib/bahamas'
 import { BahamasImage, BahamasCredit, highlightPhotos } from '@/components/journey/bahamas-photos'
 import { Carousel } from '@/components/site/carousel'
 import { Faq } from '@/components/journey/faq'
-import { JourneyActions } from '@/components/journey/journey-actions'
+import { YachtDetails } from '@/components/journey/yacht-details'
+import { caribbeanYacht } from '@/lib/caribbean'
+import { EnquiryForm } from '@/components/site/enquiry-form'
+import { cabinOptionIds, cabinOptions, cabinOptionImages } from '@/lib/booking/voyage'
+import Image from 'next/image'
+import Link from 'next/link'
 import { BahamasRoute } from '@/components/journey/bahamas-route'
 
 const PATH = '/journeys/bahamas'
@@ -57,13 +62,26 @@ export default async function BahamasPage({ params }: PageProps<'/[lang]/journey
             <p className="mt-8 max-w-2xl text-lg leading-relaxed">{t.terms}</p>
           </div>
         </section>
-        <section className="mx-auto max-w-7xl px-6 pt-16 lg:px-10 lg:pt-24">
-          <SectionHeading index="06" eyebrow={t.formatTitle} title={t.formatTitle} />
-          <dl className="mt-10 grid grid-cols-2 gap-6 md:grid-cols-3">
-            {t.facts.map(([label,value])=><div key={label} className="border-t border-border pt-5"><dt className="eyebrow">{label}</dt><dd className="mt-2 font-display text-2xl">{value}</dd></div>)}
-          </dl>
+        <YachtDetails yacht={{...caribbeanYacht,name:'Lagoon 450 SporTop',year:''}} dict={{...dict.caribbean.yacht,description:locale==='ru'?'Планируемая модель катамарана — Lagoon 450 SporTop. Четыре двухместные гостевые каюты, до восьми гостей, капитан и шеф-повар. Фотографии демонстрируют модель; конкретное судно подтверждается при бронировании.':'Planned catamaran model: Lagoon 450 SporTop. Four double guest cabins, up to eight guests, a skipper and chef. Photos illustrate the model; the specific vessel is confirmed when booking.'}} />
+        <section id="booking" aria-labelledby="bahamas-booking-title" className="theme-light mt-16 scroll-mt-6">
+          <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
+            <SectionHeading id="bahamas-booking-title" eyebrow={dict.booking.eyebrow} title={dict.booking.chooseTitle} description={locale==='ru'?'Выберите вариант размещения и оставьте заявку. Стоимость и доступность подтвердит команда Seasmates.':'Choose your accommodation and send an enquiry. The Seasmates team will confirm pricing and availability.'} />
+            <div className="mt-10 grid gap-5 md:grid-cols-3">
+              {cabinOptionIds.map(id=>{const option=dict.booking.options[id];return <article key={id} className="flex flex-col overflow-hidden rounded-2xl border border-border">
+                <div className="relative aspect-[4/3]"><Image src={cabinOptionImages[id]} alt={option.title} fill sizes="(min-width:768px) 33vw, 100vw" className="object-cover" /></div>
+                <div className="flex flex-1 flex-col gap-3 p-6"><h3 className="font-display text-2xl">{option.title}</h3><p className="text-sm leading-relaxed">{option.description}</p><p className="eyebrow">{option.guests} · {option.berths}</p>
+                {cabinOptions[id].discountRate>0 && <p className="text-sm text-primary">{dict.booking.save}</p>}
+                <div className="mt-auto pt-3"><EnquiryForm locale={locale} dict={dict.form} journey="bahamas" accommodation={id} /></div></div>
+              </article>})}
+            </div>
+            <div className="mt-10 grid grid-cols-2 gap-6 border-t border-border pt-6">
+              <div><p className="font-display text-4xl">30%</p><p className="mt-2 text-sm">{locale==='ru'?'При подтверждении бронирования':'Upon booking confirmation'}</p></div>
+              <div><p className="font-display text-4xl">70%</p><p className="mt-2 text-sm">{locale==='ru'?'За 30 дней до путешествия':'30 days before departure'}</p></div>
+            </div>
+            <p className="mt-6 text-sm text-muted-foreground">{locale==='ru'?'Онлайн-оплата пока недоступна. После подтверждения стоимости и дат команда согласует оплату через PayPal.':'Online payment is not available yet. Once the price and dates are confirmed, the team will arrange payment via PayPal.'}</p>
+          </div>
         </section>
-        <JourneyActions dict={dict.caribbean.actions} bookingHref={null} />
+        <div className="mx-auto flex max-w-7xl flex-col gap-4 px-6 pt-12 sm:flex-row lg:px-10"><Link href="#booking" className="enquiry-submit flex items-center justify-center rounded-full px-10 py-4 text-xs uppercase tracking-[0.14em]">{dict.common.book}</Link><Link href="#enquire" className="flex items-center justify-center rounded-full border border-foreground/60 px-10 py-4 text-xs uppercase tracking-[0.14em]">{dict.caribbean.actions.ask}</Link></div>
         <Faq dict={{eyebrow:'FAQ',title:t.faqTitle,items:t.faq.map(([question,answer])=>({question,answer}))}} />
         <EnquirySection index="08" locale={locale} eyebrow={dict.enquirySection.eyebrow} form={dict.form} journey="bahamas" title={t.enquiryTitle} description={t.enquiryDescription} />
       </main>

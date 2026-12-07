@@ -8,12 +8,14 @@ function PhotoStrip({
   title,
   photos,
   dict,
+  yachtName,
 }: {
   title: string
   photos: (string | null)[]
   dict: Dictionary['caribbean']['yacht']
+  yachtName: string
 }) {
-  const name = `${caribbeanYacht.name} – ${title}`
+  const name = `${yachtName} – ${title}`
   return (
     <Carousel
       label={`${dict.carouselLabel}: ${title}`}
@@ -42,7 +44,7 @@ function PhotoStrip({
 }
 
 /** The yacht: name, a short description and swipeable photo strips of the catamaran and its cabins. */
-export function YachtDetails({ dict }: { dict: Dictionary['caribbean']['yacht'] }) {
+export function YachtDetails({ dict, yacht = caribbeanYacht }: { dict: Dictionary['caribbean']['yacht']; yacht?: typeof caribbeanYacht }) {
   return (
     <section aria-labelledby="yacht-title" className="mx-auto max-w-7xl px-6 pt-16 lg:px-10 lg:pt-24">
       <div className="reveal flex flex-col gap-6 border-t border-border pt-8">
@@ -51,13 +53,13 @@ export function YachtDetails({ dict }: { dict: Dictionary['caribbean']['yacht'] 
           <span>{dict.eyebrow}</span>
         </p>
         <h2 id="yacht-title" className="font-display text-balance text-5xl md:text-7xl">
-          {caribbeanYacht.name} <span className="whitespace-nowrap text-primary">· {caribbeanYacht.year}</span>
+          {yacht.name} {yacht.year && <span className="whitespace-nowrap text-primary">· {yacht.year}</span>}
         </h2>
         <p className="max-w-xl leading-relaxed text-muted-foreground">{dict.description}</p>
       </div>
       <div className="mt-14 flex flex-col gap-16">
-        <PhotoStrip title={dict.exteriorTitle} photos={caribbeanYacht.exteriorPhotos} dict={dict} />
-        <PhotoStrip title={dict.cabinsTitle} photos={caribbeanYacht.cabinPhotos} dict={dict} />
+        <PhotoStrip title={dict.exteriorTitle} photos={yacht.exteriorPhotos} dict={dict} yachtName={yacht.name} />
+        <PhotoStrip title={dict.cabinsTitle} photos={yacht.cabinPhotos} dict={dict} yachtName={yacht.name} />
       </div>
     </section>
   )

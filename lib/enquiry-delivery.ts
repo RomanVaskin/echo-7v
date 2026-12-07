@@ -3,6 +3,7 @@ export type Enquiry = {
   contact: string
   journey: string
   locale: string
+  accommodation?: string
 }
 
 /**
@@ -24,6 +25,7 @@ export async function deliverEnquiry(enquiry: Enquiry): Promise<boolean> {
     `Name: ${enquiry.name}`,
     `WhatsApp / Telegram: ${enquiry.contact}`,
     `Journey: ${enquiry.journey}`,
+    ...(enquiry.accommodation ? [`Accommodation: ${enquiry.accommodation}`] : []),
     `Language: ${enquiry.locale}`,
   ].join('\n')
 

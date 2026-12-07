@@ -23,11 +23,12 @@ function FieldError({ id, message }: { id: string; message?: string }) {
 type EnquiryFormProps = {
   /** Journey the enquiry is about, sent along for context; "general" on the home page. */
   journey?: string
+  accommodation?: string
   locale: Locale
   dict: Dictionary['form']
 }
 
-export function EnquiryForm({ journey = 'general', locale, dict }: EnquiryFormProps) {
+export function EnquiryForm({ journey = 'general', accommodation, locale, dict }: EnquiryFormProps) {
   const [state, formAction, pending] = useActionState(submitEnquiry, initialState)
 
   if (state.status === 'success') {
@@ -44,6 +45,7 @@ export function EnquiryForm({ journey = 'general', locale, dict }: EnquiryFormPr
     <form key={state.values ? JSON.stringify(state.values) : 'empty'} action={formAction} className="flex w-full flex-col gap-6">
       <input type="hidden" name="locale" value={locale} />
       <input type="hidden" name="journey" value={journey} />
+      {accommodation && <input type="hidden" name="accommodation" value={accommodation} />}
 
       <div className="flex flex-col gap-1">
         <input

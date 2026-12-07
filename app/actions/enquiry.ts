@@ -4,6 +4,7 @@ import { getDictionary } from '@/lib/dictionaries'
 import { deliverEnquiry } from '@/lib/enquiry-delivery'
 import { defaultLocale, isLocale } from '@/lib/i18n'
 import { journeySlugs } from '@/lib/journeys'
+import { isCabinOptionId } from '@/lib/booking/voyage'
 
 type Field = 'name' | 'contact'
 
@@ -35,6 +36,8 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
   const journeyRaw = String(formData.get('journey') ?? '').trim()
   const journey = journeySlugs.includes(journeyRaw) ? journeyRaw : 'general'
 
+  const requestedOption = String(formData.get('accommodation') ?? '')
+  const accommodation = journey === 'bahamas' && isCabinOptionId(requestedOption) ? requestedOption : undefined
   const values = { name, contact }
   const errors: EnquiryState['errors'] = {}
   if (name.length < 2 || name.length > 100) errors.name = form.errors.name
@@ -45,7 +48,7 @@ export async function submitEnquiry(_prev: EnquiryState, formData: FormData): Pr
   }
 
   // Only report success once the enquiry has actually reached the team.
-  const delivered = await deliverEnquiry({ name, contact, journey, locale })
+  const delivered = await deliverEnquiry({ name, contact, journey, locale, accommodation })
   if (!delivered) {
     return { status: 'error', message: form.errors.delivery, values }
   }
