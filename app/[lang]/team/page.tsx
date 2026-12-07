@@ -114,6 +114,9 @@ export default async function TeamPage({ params }: PageProps<'/[lang]/team'>) {
                           {i === 1 && locale === 'ru' && (
                             <p className="text-sm leading-relaxed text-muted-foreground">Галина — Event Manager, организатор корпоративных мероприятий и яхтсмен-любитель. Капитан с пятилетним опытом управления парусными яхтами, участник любительских парусных регат. Увлечена созданием авторских маршрутов и организацией морских путешествий для друзей и близких, объединяя любовь к морю, активному отдыху и искусству организации мероприятий.</p>
                           )}
+                          {i === 2 && locale === 'en' && (
+                            <p className="text-sm leading-relaxed text-muted-foreground">Organiser of bespoke journeys and retreats, and a travel blogger. She loves discovering new places, creating unusual itineraries and bringing like-minded people together. Away from her travels, she is an architect, spatial designer and founder of <a href="https://eosbureau.ru/?utm_source=chatgpt.com" className="underline underline-offset-2">EOS Bureau</a>. She brings her love of aesthetics, beauty and attention to detail into every journey, creating an atmosphere where every moment can be savoured.</p>
+                          )}
                           {i === 2 && locale === 'ru' && (
                             <>
                               <p className="text-sm leading-relaxed text-muted-foreground">Организатор авторских путешествий и ретрит-туров, тревел-блогер. Любит открывать новые места, создавать необычные маршруты и объединять людей, близких по духу. В обычной жизни — архитектор, дизайнер пространств и основатель дизайн-бюро <a href="https://eosbureau.ru/?utm_source=chatgpt.com" className="underline underline-offset-2">EOS Bureau</a>. Переносит свою любовь к эстетике, красоте и деталям в путешествия, создавая атмосферу, в которой хочется наслаждаться каждым моментом.</p>
