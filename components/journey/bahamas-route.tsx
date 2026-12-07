@@ -1,6 +1,7 @@
 'use client'
 
 import { useState } from 'react'
+import { BahamasPhoto, dayPhotos } from './bahamas-photos'
 import { bahamas } from '@/lib/bahamas'
 import type { Locale } from '@/lib/i18n'
 import { SectionHeading } from '@/components/site/section-heading'
@@ -37,14 +38,14 @@ export function BahamasRoute({ locale }: { locale: Locale }) {
         <p className="text-xs">{t.mapNote}</p>
       </div>
       <div className="flex flex-col justify-center p-8">
-        <p className="eyebrow">{t.day} {String(active+1).padStart(2,'0')}</p>
+        <BahamasPhoto index={dayPhotos[active]} locale={locale} /><p className="eyebrow mt-4">{t.day} {String(active+1).padStart(2,'0')}</p>
         <h3 className="mt-4 font-display text-4xl">{t.days[active][0]}</h3>
         <p className="mt-4 leading-relaxed text-muted-foreground">{t.days[active][1]}</p>
       </div>
     </div>
     <div className="mt-16"><SectionHeading index="04" eyebrow={t.programTitle} title={t.programTitle} /></div>
     <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-      {t.days.map(([title,description],i)=><button type="button" key={i} onClick={()=>setActive(i)} aria-pressed={active===i} className={'flex flex-col gap-3 border p-5 text-left transition-colors '+(active===i?'border-primary bg-secondary/60':'border-border hover:border-primary/60')}><span className="eyebrow">{t.day} {String(i+1).padStart(2,'0')}</span><span className="font-display text-2xl">{title}</span><span className="text-sm leading-relaxed text-muted-foreground">{description}</span></button>)}
+      {t.days.map(([title,description],i)=><article key={i} className={'flex flex-col gap-3 border p-5 text-left transition-colors '+(active===i?'border-primary bg-secondary/60':'border-border hover:border-primary/60')}><BahamasPhoto index={dayPhotos[i]} locale={locale} /><button type="button" onClick={()=>setActive(i)} aria-pressed={active===i} className="flex flex-col gap-3 text-left"><span className="eyebrow">{t.day} {String(i+1).padStart(2,'0')}</span><span className="font-display text-2xl">{title}</span><span className="text-sm leading-relaxed text-muted-foreground">{description}</span></button></article>)}
     </div>
     <p className="mt-6 text-sm text-muted-foreground">{t.note}</p>
   </>

@@ -11,6 +11,7 @@ import { getDictionary } from '@/lib/dictionaries'
 import { alternates, isLocale } from '@/lib/i18n'
 import { getJourneys } from '@/lib/journeys'
 import { bahamas } from '@/lib/bahamas'
+import { BahamasPhoto, highlightPhotos } from '@/components/journey/bahamas-photos'
 import { BahamasRoute } from '@/components/journey/bahamas-route'
 
 const PATH = '/journeys/bahamas'
@@ -38,7 +39,7 @@ export default async function BahamasPage({ params }: PageProps<'/[lang]/journey
           <div className="mx-auto max-w-7xl px-6 py-16 lg:px-10 lg:py-24">
             <SectionHeading index="02" eyebrow={t.highlightsTitle} title={t.highlightsTitle} />
             <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-              {t.highlights.map(([title, description], i) => <article key={title} className="border-t border-border pt-5"><p className="eyebrow mb-4">{String(i + 1).padStart(2, '0')}</p><h3 className="font-display text-3xl">{title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p></article>)}
+              {t.highlights.map(([title, description], i) => <article key={title} className="border-t border-border pt-5"><BahamasPhoto index={highlightPhotos[i]} locale={locale} /><p className="eyebrow mb-4 mt-4">{String(i + 1).padStart(2, '0')}</p><h3 className="font-display text-3xl">{title}</h3><p className="mt-3 text-sm leading-relaxed text-muted-foreground">{description}</p></article>)}
             </div>
           </div>
         </section>
