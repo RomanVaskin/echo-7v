@@ -7,6 +7,7 @@ const pages: { path: string; priority: number; changeFrequency: 'weekly' | 'mont
   { path: '/', priority: 1, changeFrequency: 'weekly' },
   { path: '/journeys', priority: 0.9, changeFrequency: 'weekly' },
   { path: '/journeys/caribbean', priority: 0.9, changeFrequency: 'monthly' },
+  { path: '/journeys/bahamas', priority: 0.9, changeFrequency: 'monthly' },
   { path: '/team', priority: 0.6, changeFrequency: 'monthly' },
   { path: '/blog', priority: 0.7, changeFrequency: 'weekly' },
   { path: '/contacts', priority: 0.6, changeFrequency: 'monthly' },

@@ -61,10 +61,11 @@ export const en = {
     bahamas: {
       destination: 'The Bahamas',
       area: 'Exuma',
+      cardTitle: 'Bahamas — Exuma Escape',
       summary: '365 islands. One unforgettable journey.',
       cardLead: '365 islands. One unforgettable journey.',
       tagline:
-        'Turquoise lagoons, uninhabited islands and the white-sand beaches of the Exuma archipelago. Swim with nurse sharks, meet the famous swimming pigs and discover hidden Bahamian coves under sail.',
+        'Explore secluded beaches, turquoise lagoons, coral reefs and underwater caves. Meet the famous swimming pigs and discover the freedom of island hopping in good company.',
       dates: 'February 2027',
     },
     dalmatia: {

@@ -65,13 +65,13 @@ const journeysBase: JourneyBase[] = [
     region: 'Caribbean',
     // Temporary: the site's turquoise-lagoon shot until a photo of the Exumas is added
     image: '/images/bahamas-card.jpg',
-    nights: null,
+    nights: 7,
     dates: null,
     vessel: null,
     guests: null,
     pricePerPerson: null,
     status: 'coming-soon',
-    href: null,
+    href: '/journeys/bahamas',
     coordinates: [24.2, -76.4],
   },
   {
