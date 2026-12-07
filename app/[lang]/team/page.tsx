@@ -108,8 +108,14 @@ export default async function TeamPage({ params }: PageProps<'/[lang]/team'>) {
                       {teamPlaceholderNames[i] ? (
                         <div className="flex flex-col gap-2 border-t border-border pt-5">
                           <h3 className="font-display text-3xl">{teamPlaceholderNames[i][locale]}</h3>
+                          {i === 0 && locale === 'en' && (
+                            <p className="text-sm leading-relaxed text-muted-foreground">Arthur is a skipper and Engineering Director with over 15 years of experience in sailing and IT. He owns a classic 12-metre yacht built in 1963, aboard which hundreds of people have learned to sail. He competes in amateur and professional regattas and founded a J/80 racing crew in Valencia. His sailing adventures have taken him to the Seychelles, the Caribbean and the Canary Islands. He is passionate about sailing, technology projects and building strong teams.</p>
+                          )}
                           {i === 0 && locale === 'ru' && (
                             <p className="text-sm leading-relaxed text-muted-foreground">Артём — капитан и директор по инженерной разработке с более чем 15-летним опытом в яхтинге и IT. Владелец классической 12-метровой яхты 1963 года, на которой прошли обучение сотни человек. Участник любительских и профессиональных регат, основатель гоночного экипажа J/80 в Валенсии. За плечами — морские путешествия по Сейшелам, Карибам и Канарским островам. Увлечён парусным спортом, технологическими проектами и созданием сильных команд.</p>
+                          )}
+                          {i === 1 && locale === 'en' && (
+                            <p className="text-sm leading-relaxed text-muted-foreground">Gail is an event manager, corporate event organiser and recreational sailor. She is a skipper with five years of experience helming sailing yachts and takes part in amateur sailing regattas. She enjoys creating bespoke itineraries and organising sailing trips for friends and loved ones, combining her passion for the sea, outdoor adventures and the art of event planning.</p>
                           )}
                           {i === 1 && locale === 'ru' && (
                             <p className="text-sm leading-relaxed text-muted-foreground">Галина — менеджер по организации мероприятий, организатор корпоративных мероприятий и яхтсмен-любитель. Капитан с пятилетним опытом управления парусными яхтами, участник любительских парусных регат. Увлечена созданием авторских маршрутов и организацией морских путешествий для друзей и близких, объединяя любовь к морю, активному отдыху и искусству организации мероприятий.</p>
